@@ -79,7 +79,7 @@
         <form id="place-search">
           <input id="place-keyword" type="search" aria-label="가게 이름, 지역 또는 음식 이름" placeholder="가게·지역·음식 이름" required>
           <select id="place-region" aria-label="지역"><option value="">제주 전체</option><option>제주시</option><option>서귀포시</option></select>
-          <select id="place-category" aria-label="장소 종류"><option value="">모든 장소</option><option value="food">음식점</option><option value="cafe">카페</option></select>
+          <select id="place-category" aria-label="장소 종류"><option value="">모든 장소</option><option value="food">음식점</option><option value="cafe">카페</option><option value="sight">관광지·산책길</option></select>
           <button type="submit" class="finder-submit">검색</button>
         </form>
         <div class="finder-feedback">
@@ -87,7 +87,11 @@
           <a id="finder-map" href="https://map.kakao.com/" target="_blank" rel="noopener" hidden>카카오맵에서 결과 보기 ↗</a>
         </div>
         <ul id="finder-list" class="finder-list" hidden></ul>
-        <button type="button" id="finder-more" hidden>다음 결과 보기</button>
+        <button type="button" id="finder-more" hidden>결과 더 보기</button>
+        <p class="finder-sources">자료 출처
+          <a href="https://www.data.go.kr/data/15043694/fileData.do">제주 모범음식점 현황</a> ·
+          <a href="https://www.visitjeju.net/">비짓제주</a>
+        </p>
       </div>
     </section>
 

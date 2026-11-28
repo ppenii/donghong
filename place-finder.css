@@ -40,9 +40,14 @@
 .finder-list li { border-top: 1px solid var(--line); padding-block: 14px; }
 .finder-list h3, .finder-list p { margin: 0 0 5px; }
 .finder-list p { color: var(--muted); }
-.finder-card-actions { display: flex; align-items: center; gap: 12px; }
+.finder-card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 @media (max-width: 640px) {
   .finder form { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .finder input { grid-column: 1 / -1; }
   .finder-submit { grid-column: 1 / -1; }
+}
+
+.finder-sources { margin: 16px 0 0; font-size: 13px; color: var(--muted); }
+:root[data-theme='dark'] .finder :is(.finder-submit, button[aria-pressed='true']) {
+  background: #355a45;
 }

@@ -1,5 +1,3 @@
-// Kakao Developers에서 발급받은 JavaScript 키를 넣으면 사이트 안에서 제주 전역 검색이 활성화됩니다.
-const kakaoJavaScriptKey = '';
 const field = document.querySelector('#place-keyword');
 const region = document.querySelector('#place-region');
 const category = document.querySelector('#place-category');
@@ -17,7 +15,8 @@ let message = '';
 let hasSearch = false;
 let nextPage = null;
 let searchVersion = 0;
-let sdk;
+let catalog;
+const pageSize = 12;
 
 function mapSearch(keyword) {
   return 'https://map.kakao.com/link/search/' + encodeURIComponent(keyword);
@@ -70,74 +69,80 @@ function render() {
     link.target = '_blank';
     link.rel = 'noopener';
     actions.append(save, link);
+    if (place.source) {
+      const source = document.createElement('a');
+      source.textContent = '공식 정보 ↗';
+      source.href = place.source;
+      source.target = '_blank';
+      source.rel = 'noopener';
+      actions.append(source);
+    }
     item.append(title, address, actions);
     list.append(item);
   }
 }
-function loadKakao() {
-  if (!sdk) {
-    sdk = new Promise((resolve, reject) => {
-      const script = document.createElement('script');
-      const timeout = setTimeout(reject, 10000);
-      script.src = 'https://dapi.kakao.com/v2/maps/sdk.js?autoload=false&libraries=services&appkey=' + encodeURIComponent(kakaoJavaScriptKey);
-      script.onerror = () => { clearTimeout(timeout); reject(); };
-      script.onload = () => {
-        if (!window.kakao?.maps?.load) { clearTimeout(timeout); reject(); return; }
-        kakao.maps.load(() => {
-          clearTimeout(timeout);
-          if (kakao.maps.services?.Places) resolve(kakao.maps);
-          else reject();
-        });
-      };
-      document.head.append(script);
-    }).catch(error => { sdk = null; throw error; });
+function loadCatalog() {
+  if (!catalog) {
+    catalog = fetch(new URL('places.json', document.baseURI))
+      .then(response => {
+        if (!response.ok) throw new Error('장소 목록을 불러올 수 없습니다.');
+        return response.json();
+      })
+      .catch(error => { catalog = null; throw error; });
   }
-  return sdk;
+  return catalog;
 }
+
+function normalize(value) {
+  return value.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+}
+
 async function searchPlaces() {
   const keyword = field.value.trim();
-  if (!keyword) { field.focus(); return; }
+  const terms = keyword.split(/\s+/).map(normalize).filter(Boolean);
+  if (!terms.length) { field.focus(); return; }
   const version = ++searchVersion;
   const area = region.value;
   const type = category.value;
-  const query = [area || '제주', keyword, type === 'food' ? '음식점' : type === 'cafe' ? '카페' : ''].filter(Boolean).join(' ');
+  const query = [area || '제주', keyword].join(' ');
   mapLink.href = mapSearch(query);
   hasSearch = true;
   mode = 'results';
   nextPage = null;
   results = [];
-  if (!kakaoJavaScriptKey) {
-    message = '카카오맵에서 ‘' + query + '’ 검색 결과를 볼 수 있어요.';
-    render();
-    return;
-  }
   message = '제주 장소를 검색 중이에요.';
   render();
+
   try {
-    const maps = await loadKakao();
+    const places = await loadCatalog();
     if (version !== searchVersion) return;
-    const bounds = new maps.LatLngBounds(new maps.LatLng(32.95, 125.95), new maps.LatLng(34.06, 127.05));
-    const options = { bounds };
-    if (type) options.category_group_code = type === 'food' ? 'FD6' : 'CE7';
-    const service = new maps.services.Places();
-    service.keywordSearch([area, keyword].filter(Boolean).join(' '), (places, state, pagination) => {
-      if (version !== searchVersion) return;
-      const flags = maps.services.Status;
-      nextPage = null;
-      if (state === flags.ERROR) {
-        message = '장소 검색에 연결하지 못했어요. 카카오맵에서 직접 검색해 보세요.';
-      } else {
-        results = (places || []).filter(place => /^제주(?:특별자치도)?\s/.test(place.address_name) &&
-          (!area || place.address_name.split(/\s+/)[1] === area))
-          .map(place => ({ id: 'kakao-' + place.id, name: place.place_name, address: place.road_address_name || place.address_name, url: place.place_url }));
-        message = results.length ? '제주 검색 결과예요.' : '이 결과 페이지에 조건에 맞는 장소가 없어요.';
-        if (pagination?.hasNextPage) nextPage = () => pagination.nextPage();
-      }
+    const nameQuery = normalize(keyword);
+    const matches = places.filter(place => {
+      if ((area && area !== place.region) || (type && type !== place.category)) return false;
+      const searchable = normalize([place.name, place.address, place.keywords || ''].join(' '));
+      return terms.every(term => searchable.includes(term));
+    }).sort((a, b) =>
+      Number(normalize(b.name).includes(nameQuery)) - Number(normalize(a.name).includes(nameQuery)) ||
+      a.name.localeCompare(b.name, 'ko')
+    );
+    message = matches.length
+      ? '제주 장소 ' + matches.length.toLocaleString('ko-KR') + '곳을 찾았어요.'
+      : '등록된 장소 목록에 검색 결과가 없어요. 카카오맵에서 더 찾아보세요.';
+
+    function showPage(offset) {
+      const page = matches.slice(offset, offset + pageSize);
+      results = results.concat(page.map(place => ({
+        ...place,
+        url: mapSearch([place.name, place.address].filter(Boolean).join(' '))
+      })));
+      const end = offset + page.length;
+      nextPage = end < matches.length ? () => showPage(end) : null;
       render();
-    }, options);
+    }
+    showPage(0);
   } catch {
     if (version !== searchVersion) return;
-    message = '장소 검색에 연결하지 못했어요. 카카오맵에서 직접 검색해 보세요.';
+    message = '장소 목록을 불러오지 못했어요. 다시 검색하거나 카카오맵에서 찾아보세요.';
     render();
   }
 }
