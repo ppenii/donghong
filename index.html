@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="돌담과 귤밭, 시장과 숲길이 함께하는 서귀포 동홍동을 소개합니다.">
+  <title>동홍동, 오늘도 좋은 동네</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="동홍동 홈">
+      <span class="brand-mark" aria-hidden="true">귤</span>
+      <span>동홍동, 오늘도</span>
+    </a>
+    <nav class="main-nav" aria-label="주요 메뉴">
+      <a href="index.html" aria-current="page">동네 이야기</a>
+      <a href="market.html">오일장 소개</a>
+      <a href="hayoung-olle.html">하영올레길 소개</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">어두운 화면</button>
+  </header>
+
+  <main>
+    <figure class="hero" aria-labelledby="hero-title">
+      <img class="hero-image" src="images/jeju-tangerine-orchard.jpg" alt="제주 올레길 옆으로 귤이 익어가는 감귤밭">
+      <div class="hero-content">
+        <p class="eyebrow">A little story of Donghong-dong</p>
+        <h1 id="hero-title">돌담 너머,<br>귤빛으로 물드는 동홍동</h1>
+        <p class="hero-copy">서귀포의 따뜻한 바람이 머무는 곳. 정겨운 시장과 초록 숲길, 이웃의 일상이 이어지는 동홍동을 만나보세요.</p>
+        <a class="button" href="#neighborhood">동네 둘러보기 <span aria-hidden="true">→</span></a>
+      </div>
+      <aside class="weather-widget" data-weather-widget aria-label="동홍동 현재 날씨" aria-live="polite">
+        <p class="weather-label">동홍동 · 서귀포</p>
+        <div class="weather-main">
+          <span class="weather-icon" data-weather-icon aria-hidden="true">☀</span>
+          <span class="weather-temperature" data-weather-temperature>--°</span>
+        </div>
+        <p class="weather-condition" data-weather-condition>날씨 확인 중</p>
+        <p class="weather-meta" data-weather-meta>실시간 날씨를 불러오고 있어요</p>
+      </aside>
+      <figcaption class="photo-credit">귤밭 사진: <a href="https://commons.wikimedia.org/wiki/File:Jejuolle-route-07(4).jpg">제주올레재단</a> · CC BY-SA 4.0</figcaption>
+    </figure>
+
+    <section class="section" id="neighborhood" aria-labelledby="neighborhood-title">
+      <div class="section-heading">
+        <p class="section-kicker">OUR NEIGHBORHOOD</p>
+        <h2 id="neighborhood-title">동홍동을 소개해요</h2>
+        <p class="section-intro">제주 돌담 사이로 귤이 익고, 사람들의 웃음이 오가는 서귀포의 동네.</p>
+      </div>
+      <div class="story-grid">
+        <a class="story-card" href="market.html">
+          <span class="card-icon" aria-hidden="true">🍊</span>
+          <h3>동네의 활기, 오일장</h3>
+          <p>제주 사람들의 정과 맛을 만나는 서귀포향토오일시장 이야기.</p>
+          <span class="card-link">오일장 소개 보기 →</span>
+        </a>
+        <a class="story-card" href="hayoung-olle.html">
+          <span class="card-icon" aria-hidden="true">🌿</span>
+          <h3>동네를 걷는 길, 하영올레</h3>
+          <p>천천히 걸으며 서귀포의 풍경과 동홍동의 일상을 만나요.</p>
+          <span class="card-link">하영올레길 소개 보기 →</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section day-section" aria-labelledby="day-title">
+      <div class="section-heading">
+        <p class="section-kicker">A DAY IN DONGHONG</p>
+        <h2 id="day-title">동홍동의 하루</h2>
+        <p class="section-intro">아침부터 낮까지, 어디를 가면 좋을지 장소가 한눈에 들어와요.</p>
+      </div>
+      <div class="day-grid">
+        <article class="day-card">
+          <span class="day-label">아침 · MARKET MORNING</span>
+          <h3>장날 아침, 서귀포향토오일시장</h3>
+          <p>싱싱한 제철 먹거리와 활기찬 장터 풍경으로 하루를 열어요.</p>
+        </article>
+        <article class="day-card">
+          <span class="day-label">낮 · A WALK IN THE WOODS</span>
+          <h3>솔오름 숲길에서 만나는 서귀포</h3>
+          <p>나무 사이로 난 숲길을 따라 걸으며 서귀포의 초록을 느껴보세요.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">서귀포 동홍동의 이야기를 담았습니다 · Donghong-dong, Seogwipo</footer>
+  <script src="weather.js" defer></script>
+</body>
+</html>
