@@ -7,6 +7,7 @@
   <title>동홍동, 오늘도 좋은 동네</title>
   <script src="theme.js"></script>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="place-finder.css">
 </head>
 <body>
   <header class="site-header">
@@ -18,6 +19,7 @@
       <a href="index.html" aria-current="page">동네 이야기</a>
       <a href="market.html">오일장 소개</a>
       <a href="hayoung-olle.html">하영올레길 소개</a>
+      <a href="#place-finder">제주 맛집·장소</a>
     </nav>
     <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">어두운 화면</button>
   </header>
@@ -65,6 +67,30 @@
       </div>
     </section>
 
+    <section class="section finder" id="place-finder" aria-labelledby="finder-title">
+      <div class="finder-panel">
+        <div class="finder-heading">
+          <h2 id="finder-title">제주 맛집·장소 찾기</h2>
+          <div class="finder-tabs" role="group" aria-label="장소 보기">
+            <button type="button" id="finder-results" aria-pressed="true">검색</button>
+            <button type="button" id="finder-favorites" aria-pressed="false">♡ 즐겨찾기</button>
+          </div>
+        </div>
+        <form id="place-search">
+          <input id="place-keyword" type="search" aria-label="가게 이름, 지역 또는 음식 이름" placeholder="가게·지역·음식 이름" required>
+          <select id="place-region" aria-label="지역"><option value="">제주 전체</option><option>제주시</option><option>서귀포시</option></select>
+          <select id="place-category" aria-label="장소 종류"><option value="">모든 장소</option><option value="food">음식점</option><option value="cafe">카페</option></select>
+          <button type="submit" class="finder-submit">검색</button>
+        </form>
+        <div class="finder-feedback">
+          <p id="finder-status" role="status" hidden></p>
+          <a id="finder-map" href="https://map.kakao.com/" target="_blank" rel="noopener" hidden>카카오맵에서 결과 보기 ↗</a>
+        </div>
+        <ul id="finder-list" class="finder-list" hidden></ul>
+        <button type="button" id="finder-more" hidden>다음 결과 보기</button>
+      </div>
+    </section>
+
     <section class="section day-section" aria-labelledby="day-title">
       <div class="section-heading">
         <p class="section-kicker">A DAY IN DONGHONG</p>
@@ -88,5 +114,6 @@
 
   <footer class="site-footer">서귀포 동홍동의 이야기를 담았습니다 · Donghong-dong, Seogwipo</footer>
   <script src="weather.js" defer></script>
+  <script src="place-finder.js" defer></script>
 </body>
 </html>

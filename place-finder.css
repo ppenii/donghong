@@ -1,0 +1,48 @@
+.finder { scroll-margin-top: 24px; }
+.finder-panel {
+  padding: clamp(18px, 4vw, 34px);
+  border-radius: 18px;
+  background: var(--cream);
+  border: 1px solid var(--line);
+}
+.finder-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.finder-heading h2 { margin: 0; font-size: clamp(21px, 3vw, 30px); letter-spacing: -.04em; }
+.finder-tabs { display: inline-flex; padding: 3px; gap: 3px; border: 1px solid var(--line); border-radius: 100px; }
+.finder form { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; gap: 8px; }
+.finder input, .finder select, .finder button {
+  min-height: 44px;
+  font: inherit;
+  font-size: 14px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 9px 12px;
+  color: var(--ink);
+  background: #fff;
+}
+:root[data-theme='dark'] .finder :is(input, select, button) { background: #171d19; }
+.finder input { min-width: 0; width: 100%; }
+.finder button { cursor: pointer; }
+.finder-tabs button { min-height: 34px; border: 0; border-radius: 100px; padding: 5px 12px; background: transparent; }
+.finder .finder-submit, .finder button[aria-pressed='true'] { background: #355a45; color: #fff; }
+.finder :focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+.finder-feedback { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 18px; }
+.finder-feedback:has(:not([hidden])) { margin-top: 14px; }
+.finder-feedback p { margin: 0; color: var(--muted); font-size: 14px; }
+.finder a { text-decoration: underline; text-underline-offset: 3px; }
+.finder-list { list-style: none; margin: 15px 0 0; padding: 0; }
+.finder-list li { border-top: 1px solid var(--line); padding-block: 14px; }
+.finder-list h3, .finder-list p { margin: 0 0 5px; }
+.finder-list p { color: var(--muted); }
+.finder-card-actions { display: flex; align-items: center; gap: 12px; }
+@media (max-width: 640px) {
+  .finder form { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .finder input { grid-column: 1 / -1; }
+  .finder-submit { grid-column: 1 / -1; }
+}
